@@ -3,8 +3,12 @@ import { Footer } from "../components/UI";
 export const metadata = { title: "Developer API | LiddeScan" };
 const endpoints = [
   [
+    "GET /api/native/summary",
+    "Latest complete positive-balance holder scan, timestamps and freshness. HTTP 503 until the initial scan is published.",
+  ],
+  [
     "GET /api/native",
-    "Native VERY holder rankings. Follow next_page_params for additional accounts. Total holder count is unavailable.",
+    "Native VERY holder rankings. Follow next_page_params for additional accounts. The dated holder total is served separately by /api/native/summary.",
   ],
   ["GET /api/explorer", "Recent blocks, latest height and gas price."],
   [

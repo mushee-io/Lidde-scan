@@ -1,6 +1,7 @@
 name: Build
 on:
   push:
+    branches-ignore: [data/native-holders]
   pull_request:
 permissions:
   contents: read
@@ -11,6 +12,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: "22"
       - run: npm install --no-audit --no-fund
       - run: npm run build
