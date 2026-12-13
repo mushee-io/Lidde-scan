@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import Header, { Glyph } from "../../components/Header";
 import { Footer, Skeleton, Copy, units, short } from "../../components/UI";
+import NativeHolderTotal from "../../components/NativeHolderTotal";
 export default function NativeVery() {
   const [items, setItems] = useState([]),
     [cursor, setCursor] = useState(null),
@@ -67,10 +68,10 @@ export default function NativeVery() {
           className="native-overview metrics"
           aria-label="Native asset overview"
         >
+          <NativeHolderTotal />
           {[
             ["Network", "VeryChain"],
             ["Chain ID", "4613"],
-            ["Decimals", "18"],
             ["Asset type", "Native coin"],
           ].map(([label, value]) => (
             <article key={label}>
@@ -83,7 +84,8 @@ export default function NativeVery() {
           <Glyph name="block" size={20} />
           <p>
             VERY is the network’s native coin and has no ERC-20 contract
-            address. Wrapped VERY is a separate token.
+            address. Wrapped VERY is a separate token. Native VERY uses 18
+            decimals.
           </p>
         </div>
         <section className="data-section">
@@ -100,7 +102,10 @@ export default function NativeVery() {
           </div>
           <p className="token-detail-note">
             Ranked by indexed VERY balance. Balances can lag the latest block.
-            The indexer does not provide a reliable total holder count.
+            The total above is calculated from a complete scan of the native
+            balance index. It includes contracts and counts addresses, not
+            people. Scans refresh daily and span a time window rather than a
+            single block.
             {supply
               ? ""
               : " Total supply and ownership percentages are unavailable."}

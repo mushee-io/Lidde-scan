@@ -7,7 +7,7 @@ export async function GET(req) {
     params = new URLSearchParams();
   const fields = {
     hash: /^0x[0-9a-f]{40}$/i,
-    transactions_count: /^\d{1,30}$/,
+    transactions_count: /^(\d{1,30}|null)$/,
     fetched_coin_balance: /^\d{1,100}$/,
     items_count: /^\d{1,10}$/,
   };

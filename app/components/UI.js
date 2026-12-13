@@ -1,4 +1,5 @@
 "use client";
+import { useHolderSummary } from "./NativeHolderTotal";
 import { useState } from "react";
 import { BrandMark, Glyph } from "./Header";
 export const short = (x) =>
@@ -103,6 +104,7 @@ export function TokenIcon({ token }) {
   );
 }
 export function NativeAssetCard() {
+  const { summary } = useHolderSummary();
   return (
     <a className="native-asset-card" href="/tokens/native">
       <span className="native-emblem" aria-hidden="true">
@@ -110,7 +112,14 @@ export function NativeAssetCard() {
       </span>
       <span className="native-asset-title">
         <b>VERY</b>
-        <small>VeryChain native coin</small>
+        <small>
+          VeryChain native coin
+          {summary
+            ? " · " +
+              summary.total_holders.toLocaleString("en-US") +
+              " indexed holders"
+            : ""}
+        </small>
       </span>
       <span className="native-asset-description">
         Network fees &amp; native transfers

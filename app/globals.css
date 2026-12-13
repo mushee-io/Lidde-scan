@@ -1602,3 +1602,25 @@ footer a {
     gap: 4px;
   }
 }
+
+.native-holder-total {
+  position: relative;
+}
+.native-holder-total .metric-note {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 12px;
+}
+.native-holder-total .snapshot-time {
+  font-size: 10px;
+  color: var(--muted);
+  margin: 8px 0 0;
+  line-height: 1.5;
+}
+.native-overview .native-holder-total {
+  border-color: #00a99d40;
+}
+.native-overview .native-holder-total strong {
+  color: var(--accent);
+}
