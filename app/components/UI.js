@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Glyph } from "./Header";
+import { BrandMark, Glyph } from "./Header";
 export const short = (x) =>
   typeof x === "string" && x.length > 22
     ? x.slice(0, 10) + "…" + x.slice(-6)
@@ -72,6 +72,7 @@ export function Footer() {
   return (
     <footer>
       <a className="footer-brand" href="/">
+        <BrandMark />
         lidde<span> / EXPLORER</span>
       </a>
       <span>Independent infrastructure. Open by design.</span>

@@ -65,6 +65,13 @@ export function Glyph({ name, size = 20 }) {
     </svg>
   );
 }
+export function BrandMark() {
+  return (
+    <span className="brand-mark" aria-hidden="true">
+      <img src="/brand/lidde-fishbone.jpg" width="640" height="640" alt="" />
+    </span>
+  );
+}
 export default function Header({ active = "Overview", onView }) {
   const [dark, setDark] = useState(false),
     [menu, setMenu] = useState(false);
@@ -100,20 +107,7 @@ export default function Header({ active = "Overview", onView }) {
       <header className="site-header">
         <div className="nav">
           <a className="brand" href="/" aria-label="Lidde Explorer home">
-            <svg
-              width="30"
-              height="30"
-              viewBox="0 0 32 32"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M16 2 30 16 16 30 2 16Z"
-                stroke="currentColor"
-                strokeWidth="2.6"
-              />
-              <path d="m16 9 7 7-7 7-7-7Z" fill="currentColor" />
-            </svg>
+            <BrandMark />
             <span>lidde</span>
             <span className="sub">/ EXPLORER</span>
           </a>

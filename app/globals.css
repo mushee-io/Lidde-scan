@@ -600,10 +600,9 @@ td {
 .asset-row,
 .asset-row-labels {
   display: grid;
-  grid-template-columns: minmax(220px, 2fr) minmax(170px, 1.4fr) minmax(
-      120px,
-      1fr
-    ) minmax(80px, 0.6fr) 20px;
+  grid-template-columns:
+    minmax(220px, 2fr) minmax(170px, 1.4fr) minmax(120px, 1fr)
+    minmax(80px, 0.6fr) 20px;
   gap: 20px;
   align-items: center;
   padding: 24px;
@@ -1419,5 +1418,51 @@ footer a {
   }
   .token-profile .token-overview .metrics article {
     padding: 20px;
+  }
+}
+
+/* Present the supplied artwork without its surrounding square margins. */
+.brand-mark {
+  position: relative;
+  display: inline-block;
+  width: 54px;
+  height: 28px;
+  overflow: hidden;
+  flex: none;
+  mix-blend-mode: multiply;
+}
+.brand-mark img {
+  position: absolute;
+  width: 116px;
+  height: 116px;
+  max-width: none;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -48%);
+  filter: invert(1);
+}
+:root[data-theme="dark"] .brand-mark {
+  mix-blend-mode: screen;
+}
+:root[data-theme="dark"] .brand-mark img {
+  filter: none;
+}
+.footer-brand .brand-mark {
+  width: 44px;
+  height: 24px;
+  margin-right: 4px;
+}
+.footer-brand .brand-mark img {
+  width: 96px;
+  height: 96px;
+}
+@media (max-width: 560px) {
+  .brand-mark {
+    width: 46px;
+    height: 26px;
+  }
+  .brand-mark img {
+    width: 100px;
+    height: 100px;
   }
 }
