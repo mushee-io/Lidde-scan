@@ -1,0 +1,2 @@
+# LiddeScan
+Independent read-only explorer for VERY Mainnet (4613). Run `npm install` and `npm run dev`. Set `VERY_RPC_URL` if using a different trusted VeryChain RPC. Live blocks, transactions and address lookups are implemented using JSON-RPC; token listings, indexed holders, swaps and AI analytics are not implemented yet. No wallet or private keys required. Deploy as a Next.js application; production connectivity and build must be verified.
