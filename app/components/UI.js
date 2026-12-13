@@ -75,7 +75,7 @@ export function Footer() {
         <BrandMark />
         lidde<span> / EXPLORER</span>
       </a>
-      <span>Independent infrastructure. Open by design.</span>
+      <span>Designed by the Lidde team.</span>
       <div>
         <a href="/developers">
           Developer API <Glyph name="arrow" size={13} />
@@ -100,6 +100,25 @@ export function TokenIcon({ token }) {
     <span className="tokenicon" aria-hidden="true">
       {(token.symbol || token.name || "?").slice(0, 2).toUpperCase()}
     </span>
+  );
+}
+export function NativeAssetCard() {
+  return (
+    <a className="native-asset-card" href="/tokens/native">
+      <span className="native-emblem" aria-hidden="true">
+        V
+      </span>
+      <span className="native-asset-title">
+        <b>VERY</b>
+        <small>VeryChain native coin</small>
+      </span>
+      <span className="native-asset-description">
+        Network fees &amp; native transfers
+      </span>
+      <span className="link">
+        View holders <Glyph name="arrow" size={17} />
+      </span>
+    </a>
   );
 }
 export function AssetRows({ items }) {
@@ -149,7 +168,10 @@ export function Search({ value, onChange, onSubmit, busy, assets = [] }) {
     [selected, setSelected] = useState(-1);
   const matches =
     value.trim().length > 1 && !/^0x/i.test(value)
-      ? assets
+      ? [
+          { name: "VeryChain native coin", symbol: "VERY", native: true },
+          ...assets,
+        ]
           .filter((t) =>
             (t.name + " " + t.symbol)
               .toLowerCase()
@@ -159,7 +181,9 @@ export function Search({ value, onChange, onSubmit, busy, assets = [] }) {
       : [];
   const visible = open && matches.length > 0;
   function choose(t) {
-    location.href = "/tokens?address=" + encodeURIComponent(address(t));
+    location.href = t.native
+      ? "/tokens/native"
+      : "/tokens?address=" + encodeURIComponent(address(t));
   }
   return (
     <div className="search-wrap">

@@ -2,6 +2,10 @@ import Header from "../components/Header";
 import { Footer } from "../components/UI";
 export const metadata = { title: "Developer API | LiddeScan" };
 const endpoints = [
+  [
+    "GET /api/native",
+    "Native VERY holder rankings. Follow next_page_params for additional accounts. Total holder count is unavailable.",
+  ],
   ["GET /api/explorer", "Recent blocks, latest height and gas price."],
   [
     "GET /api/explorer?q=BLOCK_OR_ADDRESS_OR_HASH",
