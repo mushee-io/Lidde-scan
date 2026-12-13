@@ -1466,3 +1466,139 @@ footer a {
     height: 100px;
   }
 }
+
+.native-asset-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  margin: 12px 0 28px;
+  box-shadow: var(--shadow);
+}
+.native-asset-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+  color: var(--ink);
+}
+.native-emblem {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--card);
+  font-size: 27px;
+  font-weight: 600;
+  flex: none;
+}
+.native-asset-title b {
+  display: block;
+  font-size: 17px;
+  font-weight: 500;
+}
+.native-asset-title small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
+.native-asset-description {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+}
+.native-asset-card > .link {
+  margin-left: 24px;
+  white-space: nowrap;
+}
+.native-profile {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 36px;
+}
+.native-profile .native-emblem {
+  width: 88px;
+  height: 88px;
+  font-size: 42px;
+}
+.native-profile h1 {
+  margin: 4px 0;
+}
+.native-profile p {
+  margin: 0;
+}
+.native-note {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--accent);
+}
+.native-note p {
+  font-size: 13px;
+  margin: 0;
+}
+.holder-address {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.load-more {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px auto;
+  padding: 14px 24px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 12px;
+}
+.load-more:hover {
+  border-color: var(--accent);
+}
+.error > .link {
+  margin-left: 16px;
+}
+@media (max-width: 720px) {
+  .native-asset-description {
+    display: none;
+  }
+  .native-asset-card > .link {
+    margin-left: auto;
+  }
+  .native-asset-card {
+    padding: 20px;
+    gap: 16px;
+  }
+  .native-profile {
+    gap: 20px;
+  }
+}
+@media (max-width: 400px) {
+  .native-asset-card {
+    padding: 16px;
+    gap: 12px;
+  }
+  .native-emblem {
+    width: 42px;
+    height: 42px;
+    font-size: 24px;
+  }
+  .native-asset-title b {
+    font-size: 15px;
+  }
+  .native-asset-title small {
+    font-size: 10px;
+  }
+  .native-asset-card > .link {
+    font-size: 11px;
+    gap: 4px;
+  }
+}

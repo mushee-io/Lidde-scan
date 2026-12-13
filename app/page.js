@@ -1,7 +1,14 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Header, { Glyph } from "./components/Header";
-import { Search, AssetRows, Footer, Detail, Skeleton } from "./components/UI";
+import {
+  Search,
+  AssetRows,
+  Footer,
+  Detail,
+  Skeleton,
+  NativeAssetCard,
+} from "./components/UI";
 const num = (x) => {
   try {
     return x == null ? "—" : BigInt(x).toLocaleString("en-US");
@@ -299,6 +306,7 @@ export default function Page() {
                   All assets <Glyph name="arrow" size={16} />
                 </a>
               </div>
+              <NativeAssetCard />
               {assets === null ? (
                 <Skeleton />
               ) : (

@@ -2,7 +2,7 @@
 import { useState, useEffect, useRef } from "react";
 import Header, { Glyph } from "../components/Header";
 import "./tokens.css";
-import { AssetRows, Footer, Skeleton } from "../components/UI";
+import { AssetRows, Footer, Skeleton, NativeAssetCard } from "../components/UI";
 const addr = (t) =>
   t?.address_hash ||
   t?.hash ||
@@ -141,6 +141,9 @@ export default function Tokens() {
             </button>
           </form>
         </section>
+        {!token && (!q.trim() || /^(very|verychain)$/i.test(q.trim())) && (
+          <NativeAssetCard />
+        )}
         {busy && <Skeleton rows={4} />}
         {error && (
           <p className="error" role="alert">
