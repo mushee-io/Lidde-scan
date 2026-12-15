@@ -132,7 +132,7 @@ export default function Page() {
     e.preventDefault();
     const v = q.trim();
     if (!v) return;
-    if (!/^0x/i.test(v) && !/^[0-9]+$/.test(v)) {
+    if (!/\.very$/i.test(v) && !/^0x/i.test(v) && !/^[0-9]+$/.test(v)) {
       location.href = "/tokens?q=" + encodeURIComponent(v);
       return;
     }

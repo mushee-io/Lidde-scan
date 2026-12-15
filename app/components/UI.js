@@ -2,6 +2,7 @@
 import { useHolderSummary } from "./NativeHolderTotal";
 import { useState } from "react";
 import { BrandMark, Glyph } from "./Header";
+import EnsIdentity from "./EnsIdentity";
 export const short = (x) =>
   typeof x === "string" && x.length > 22
     ? x.slice(0, 10) + "…" + x.slice(-6)
@@ -176,7 +177,7 @@ export function Search({ value, onChange, onSubmit, busy, assets = [] }) {
   const [open, setOpen] = useState(false),
     [selected, setSelected] = useState(-1);
   const matches =
-    value.trim().length > 1 && !/^0x/i.test(value)
+    value.trim().length > 1 && !/\.very$/i.test(value.trim()) && !/^0x/i.test(value)
       ? [
           { name: "VeryChain native coin", symbol: "VERY", native: true },
           ...assets,
@@ -213,7 +214,7 @@ export function Search({ value, onChange, onSubmit, busy, assets = [] }) {
           aria-activedescendant={
             visible && selected >= 0 ? "suggestion-" + selected : undefined
           }
-          placeholder="Search by token, address, transaction or block"
+          placeholder="Search by .very name, token, address, transaction or block"
           value={value}
           onChange={(e) => {
             onChange(e.target.value);
@@ -272,6 +273,7 @@ export function Search({ value, onChange, onSubmit, busy, assets = [] }) {
 }
 export function Detail({ detail }) {
   const kind = detail.kind;
+  if (kind === "Domain") return <EnsIdentity query={detail.name} domain />;
   const labels = {
     address: "Address",
     hash: kind === "Block" ? "Block hash" : "Transaction hash",
@@ -369,6 +371,7 @@ export function Detail({ detail }) {
     return String(v);
   }
   return (
+    <>
     <div className="detail-card">
       <div className="panelhead">
         <div>
@@ -406,5 +409,7 @@ export function Detail({ detail }) {
         </div>
       )}
     </div>
+    {kind === "Address" && <EnsIdentity key={detail.address} query={detail.address} />}
+    </>
   );
 }

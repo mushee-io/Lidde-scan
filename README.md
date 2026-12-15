@@ -11,3 +11,7 @@ The native holder total is calculated from every page exposed by VeryScan's nati
 The **Native VERY holder index** GitHub workflow scans daily at 03:17 UTC or on manual dispatch. The scan job has read-only repository access; only the separate publishing job receives write access. Successful snapshots replace `native-holders.json` on the `data/native-holders` branch using a SHA lease. Failed scans preserve the previous snapshot. This branch is excluded from app builds and Vercel deployments.
 
 `GET /api/native/summary` serves that public snapshot with a five-minute cache. The UI labels snapshots over 36 hours old as overdue and shows the last completed UTC timestamp. Holder rankings remain available independently. A bundled bootstrap snapshot is used if the remote snapshot is temporarily unavailable. It retains its original timestamps and becomes visibly overdue after 36 hours; it is never presented as a fresh scan. Without any valid snapshot, the API returns HTTP 503 and the UI displays “Preparing index”, never a zero or a partial count.
+
+## LIDDE ENS (Phase VI)
+
+Read-only .very search and verified reverse name integration; disabled by default. See [integration guide](docs/ens-integration.md). No wallet, payments or public deployment is enabled.
