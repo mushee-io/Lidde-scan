@@ -1,0 +1,46 @@
+name: ENS read-only integration
+on:
+  push:
+    branches: [main, feature/lidde-ens-phase-vi]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  ens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Unit tests
+        run: node --test scripts/ens-resolution.test.mjs
+      - uses: actions/checkout@v4
+        with:
+          repository: mushee-io/88lyde-ENS
+          ref: 4b6e4e906a232cebbe339360752c7f637713260f
+          path: ens-fixture
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.3.1
+      - name: Compile fixture and install local adapter
+        run: |
+          cd ens-fixture
+          forge build
+          cd frontend
+          npm install --ignore-scripts --no-audit --no-fund
+      - name: Read-only adapter integration on local Anvil
+        run: |
+          anvil --host 127.0.0.1 --port 8545 --chain-id 31337 >/tmp/ens-anvil.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if cast chain-id --rpc-url http://127.0.0.1:8545 >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          (cd ens-fixture/frontend && npm run local:setup)
+          node scripts/ens-anvil.mjs
