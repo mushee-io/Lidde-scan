@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: mushee-io/88lyde-ENS
-          ref: 4b6e4e906a232cebbe339360752c7f637713260f
+          ref: 86504bf4b73d54fc442df88dc3a96c2d6819f494
           path: ens-fixture
           persist-credentials: false
       - uses: foundry-rs/foundry-toolchain@v1
@@ -32,7 +32,7 @@ jobs:
           cd ens-fixture
           forge build
           cd frontend
-          npm install --ignore-scripts --no-audit --no-fund
+          npm ci --ignore-scripts --no-audit --no-fund
       - name: Read-only adapter integration on local Anvil
         run: |
           anvil --host 127.0.0.1 --port 8545 --chain-id 31337 >/tmp/ens-anvil.log 2>&1 &
