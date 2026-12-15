@@ -1,3 +1,4 @@
+import {isNameQuery,parseQuery} from "../../lib/lidde-ens.mjs";
 export const dynamic = "force-dynamic";
 const url = process.env.VERY_RPC_URL || "https://rpc.verylabs.io";
 async function rpc(method, params = []) {
@@ -16,6 +17,10 @@ async function rpc(method, params = []) {
 export async function GET(req) {
   try {
     const q = (new URL(req.url).searchParams.get("q") || "").trim();
+    if (isNameQuery(q)) {
+      try { parseQuery(q); } catch (e) { return Response.json({error:e.message},{status:400}); }
+      return Response.json({kind:"Domain",name:q},{headers:{"Cache-Control":"no-store"}});
+    }
     if ((await rpc("eth_chainId")) !== "0x1205") throw Error("Wrong network");
     if (q) {
       if (/^0x[a-f0-9]{40}$/i.test(q)) {
