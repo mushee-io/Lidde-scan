@@ -1,6 +1,6 @@
 import { unstable_cache } from "next/cache";
 import { canonicalWindow, singleFlightCache } from "./live-network.mjs";
-export async function rpc(method, params = [], ttl = 0) {
+async function requestRpc(method, params = [], ttl = 0) {
   const r = await fetch(process.env.VERY_RPC_URL || "https://rpc.verylabs.io", {
     method: "POST",
     headers: { "content-type": "application/json" },
@@ -56,3 +56,15 @@ const load = unstable_cache(
   { revalidate: 4 },
 );
 export const networkOverview = singleFlightCache(load);
+
+const rpcPending = new Map();
+export async function rpc(method, params = [], ttl = 0) {
+  const key = JSON.stringify([method, params, ttl]);
+  if (rpcPending.has(key)) return rpcPending.get(key);
+  if (rpcPending.size >= 1000) throw Error("RPC busy");
+  const task = requestRpc(method, params, ttl).finally(() =>
+    rpcPending.delete(key),
+  );
+  rpcPending.set(key, task);
+  return task;
+}
