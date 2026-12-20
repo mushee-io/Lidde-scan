@@ -13,7 +13,8 @@ export async function GET() {
     const snapshot = validateSnapshot(await r.json());
     return Response.json(snapshot, {
       headers: {
-        "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
+        "Cache-Control":
+          "public, max-age=0, s-maxage=300, stale-while-revalidate=600",
       },
     });
   } catch {

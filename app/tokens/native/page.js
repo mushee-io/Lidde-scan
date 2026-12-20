@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Header, { Glyph } from "../../components/Header";
 import { Footer, Skeleton, Copy, units, short } from "../../components/UI";
 import NativeHolderTotal from "../../components/NativeHolderTotal";
+import SupplyAnalytics from "../../components/SupplyAnalytics";
 export default function NativeVery() {
   const [items, setItems] = useState([]),
     [cursor, setCursor] = useState(null),
@@ -172,6 +173,7 @@ export default function NativeVery() {
             </button>
           )}
         </section>
+        <SupplyAnalytics />
         <Footer />
       </main>
     </>
