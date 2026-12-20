@@ -9,6 +9,8 @@ import {
   Skeleton,
   NativeAssetCard,
 } from "./components/UI";
+import { useLiveResource, RefreshStatus } from "./components/LiveResource";
+import SupplyAnalytics from "./components/SupplyAnalytics";
 const num = (x) => {
   try {
     return x == null ? "—" : BigInt(x).toLocaleString("en-US");
@@ -55,7 +57,7 @@ function Metric({ label, value, icon, note, wide }) {
         <span>{label}</span>
         <Glyph name={icon} />
       </div>
-      <strong>
+      <strong title={String(value)}>
         {value === "—" ? <span className="unknown-value">—</span> : value}
       </strong>
       {note && <small className="metric-note">{note}</small>}
@@ -63,8 +65,13 @@ function Metric({ label, value, icon, note, wide }) {
   );
 }
 export default function Page() {
-  const [data, setData] = useState(null),
-    [assets, setAssets] = useState(null),
+  const live = useLiveResource("/api/explorer", 5000);
+  const data = live.data;
+  const connected =
+    !!data?.connected &&
+    !live.error &&
+    Date.now() - Date.parse(data.updated_at) < 45000;
+  const [assets, setAssets] = useState(null),
     [q, setQ] = useState(""),
     [detail, setDetail] = useState(null),
     [error, setError] = useState(""),
@@ -73,17 +80,6 @@ export default function Page() {
   const request = useRef(0);
   useEffect(() => {
     let active = true;
-    async function refresh() {
-      try {
-        const r = await fetch("/api/explorer");
-        const j = await r.json();
-        if (active) setData(j);
-      } catch {
-        if (active) setData({ error: "Connection unavailable" });
-      }
-    }
-    refresh();
-    const timer = setInterval(refresh, 30000);
     fetch("/api/tokens")
       .then((r) => r.json())
       .then((j) => {
@@ -94,7 +90,6 @@ export default function Page() {
       });
     return () => {
       active = false;
-      clearInterval(timer);
     };
   }, []);
   useEffect(() => {
@@ -177,6 +172,7 @@ export default function Page() {
     <>
       <Header active={view} onView={go} />
       <main id="content" className="dashboard">
+        <RefreshStatus {...live} />
         <section className="dashboard-search">
           <div className="page-title">
             <div>
@@ -192,8 +188,8 @@ export default function Page() {
               </h1>
             </div>
             <span className="live-label">
-              <i className={data?.connected ? "online" : "offline"} />
-              {data?.connected
+              <i className={connected ? "online" : "offline"} />
+              {connected
                 ? "Network online"
                 : data
                   ? "Network unavailable"
@@ -222,8 +218,8 @@ export default function Page() {
               <div>
                 <b>Explore the VeryChain ecosystem</b>
                 <span>
-                  <i className={data?.connected ? "online" : "offline"} />
-                  {data?.connected
+                  <i className={connected ? "online" : "offline"} />
+                  {connected
                     ? "Connected"
                     : data
                       ? "Connection unavailable"
@@ -238,7 +234,7 @@ export default function Page() {
             <div className="section-heading stats-heading">
               <h2>Network at a glance</h2>
               <span className="caption">
-                Live RPC data · Refreshes every 30s
+                Live RPC data · Refreshes every 5s
               </span>
             </div>
             <section
@@ -286,7 +282,7 @@ export default function Page() {
               <Metric
                 label="Network status"
                 value={
-                  data?.connected
+                  connected
                     ? "Operational"
                     : data
                       ? "Unavailable"
@@ -413,6 +409,7 @@ export default function Page() {
             <Detail detail={detail} />
           </section>
         )}
+        {view === "Overview" && <SupplyAnalytics />}
         <Footer />
       </main>
     </>

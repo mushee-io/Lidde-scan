@@ -1,22 +1,23 @@
 export const dynamic = "force-dynamic";
-const url = process.env.VERY_RPC_URL || "https://rpc.verylabs.io";
-async function rpc(method, params = []) {
-  const r = await fetch(url, {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
-    cache: "no-store",
-    signal: AbortSignal.timeout(8000),
-  });
-  if (!r.ok) throw Error("RPC unavailable");
-  const j = await r.json();
-  if (j.error) throw Error(j.error.message);
-  return j.result;
-}
+import { rpc, networkOverview } from "../../lib/network-server";
+import { allowLookup } from "../../lib/rate-limit";
 export async function GET(req) {
   try {
     const q = (new URL(req.url).searchParams.get("q") || "").trim();
-    if ((await rpc("eth_chainId")) !== "0x1205") throw Error("Wrong network");
+    if (!q)
+      return Response.json(await networkOverview(), {
+        headers: {
+          "Cache-Control":
+            "public, max-age=0, s-maxage=4, stale-while-revalidate=8",
+        },
+      });
+    if (!(await allowLookup(req)))
+      return Response.json(
+        { error: "Too many lookups" },
+        { status: 429, headers: { "Retry-After": "60" } },
+      );
+    if ((await rpc("eth_chainId", [], 300)) !== "0x1205")
+      throw Error("Wrong network");
     if (q) {
       if (/^0x[a-f0-9]{40}$/i.test(q)) {
         const [balance, nonce, code] = await Promise.all([
@@ -57,24 +58,6 @@ export async function GET(req) {
         { status: 404 },
       );
     }
-    const [head, gas] = await Promise.all([
-      rpc("eth_blockNumber"),
-      rpc("eth_gasPrice"),
-    ]);
-    const n = BigInt(head);
-    const blocks = (
-      await Promise.allSettled(
-        Array.from({ length: Number(n < 5n ? n + 1n : 6n) }, (_, i) =>
-          rpc("eth_getBlockByNumber", [
-            "0x" + (n - BigInt(i)).toString(16),
-            true,
-          ]),
-        ),
-      )
-    )
-      .filter((x) => x.status === "fulfilled" && x.value)
-      .map((x) => x.value);
-    return Response.json({ head, gas, blocks, connected: true });
   } catch (e) {
     return Response.json(
       { error: e.message || "Network unavailable" },
