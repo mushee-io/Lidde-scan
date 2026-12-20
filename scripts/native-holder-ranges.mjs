@@ -128,12 +128,29 @@ export async function runRanges({ base, dir }) {
     await writeFile(path + ".tmp", JSON.stringify(value));
     await rename(path + ".tmp", path);
   }
+  async function indexHead() {
+    try {
+      const r = await fetch(base.replace(/\/$/, "") + "/stats", {
+        signal: AbortSignal.timeout(8000),
+      });
+      const j = await r.json();
+      return r.ok && /^\d+$/.test(j.total_blocks)
+        ? {
+            number: String(j.total_blocks),
+            observed_at: new Date().toISOString(),
+          }
+        : null;
+    } catch {
+      return null;
+    }
+  }
   let run = await read(dir + "/run.json");
   if (!run) {
     run = {
       started_at: new Date().toISOString(),
       base,
       ranges: holderRanges(),
+      index_head_at_start: await indexHead(),
     };
     await atomic(dir + "/run.json", run);
   }
@@ -205,6 +222,8 @@ export async function runRanges({ base, dir }) {
     total_holders: seen.size,
     started_at: run.started_at,
     completed_at: new Date().toISOString(),
+    index_head_at_start: run.index_head_at_start ?? null,
+    index_head_at_completion: await indexHead(),
     pages_scanned: results.reduce((n, r) => n + r.pages, 0),
     ranges_scanned: results.length,
     duplicates_removed: rows - seen.size,

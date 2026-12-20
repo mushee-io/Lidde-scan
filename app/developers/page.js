@@ -3,6 +3,18 @@ import { Footer } from "../components/UI";
 export const metadata = { title: "Developer API | LiddeScan" };
 const endpoints = [
   [
+    "GET /api/account?address=ADDRESS",
+    "RPC-pinned account overview with explicitly scoped indexed metrics.",
+  ],
+  [
+    "GET /api/account?address=ADDRESS&section=transactions",
+    "Indexed account transactions. Follow next_cursor using cursor. Other sections: token-transfers, internal-transactions, holdings, nfts.",
+  ],
+  [
+    "GET /api/transaction?hash=HASH",
+    "Canonical receipt, exact actual fee, UTC timestamp, confirmations and available indexed metadata.",
+  ],
+  [
     "GET /api/native/summary",
     "Latest complete positive-balance holder scan, timestamps and freshness. HTTP 503 until the initial scan is published.",
   ],

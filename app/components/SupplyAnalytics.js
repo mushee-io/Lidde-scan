@@ -8,6 +8,7 @@ export default function SupplyAnalytics() {
   const metrics = [
     ["Maximum supply", data?.maximum_supply],
     ["Total supply (reported)", data?.reported_total_supply],
+    ["On-chain supply (verified)", data?.onchain_total_supply],
     ["Circulating supply", data?.circulating_supply],
     ["In circulation", data?.circulation_percentage],
     ["Non-circulating supply", data?.non_circulating_supply],
@@ -28,13 +29,13 @@ export default function SupplyAnalytics() {
               title={
                 value
                   ? BigInt(value).toLocaleString("en-US") + " VERY"
-                  : "Unavailable"
+                  : "Not available"
               }
             >
               {value
                 ? BigInt(value).toLocaleString("en-US")
                 : data
-                  ? "Unavailable"
+                  ? "Not available"
                   : "Loading…"}
             </strong>
           </article>
@@ -51,6 +52,12 @@ export default function SupplyAnalytics() {
             Sources and calculation methodology · Reviewed {data.reviewed_at}
           </summary>
           <p>{data.methodology}</p>
+          <p>
+            {data.source_check_status}
+            {data.source_checked_at
+              ? " · Checked " + new Date(data.source_checked_at).toISOString()
+              : ""}
+          </p>
           {data.exclusions.map((x) => (
             <p key={x.category}>
               <b>{x.category}:</b> {x.status}

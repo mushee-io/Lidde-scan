@@ -287,7 +287,6 @@ export function Detail({ detail }) {
     timestamp: "Timestamp",
     gas: "Gas limit",
     gasLimit: "Gas limit",
-    gasLimit: "Gas limit",
     gasUsed: "Gas used",
     gasPrice: "Gas price",
     baseFeePerGas: "Base fee",

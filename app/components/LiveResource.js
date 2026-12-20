@@ -11,6 +11,9 @@ async function read(url) {
       return j;
     },
   );
+  for (const [key, value] of flights)
+    if (Date.now() - value.at > 60000) flights.delete(key);
+  while (flights.size >= 128) flights.delete(flights.keys().next().value);
   flights.set(url, { at: Date.now(), promise });
   try {
     return await promise;

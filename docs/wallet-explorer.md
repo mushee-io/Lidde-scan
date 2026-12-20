@@ -1,0 +1,36 @@
+# Wallet explorer implementation report
+
+Branch: feature/wallet-account-explorer. Based on current main, including PR #5 and the supplied VERY logo in PR #6. No production merge, infrastructure provisioning or paid service changes are part of this PR.
+
+## Implemented
+
+- `/address?address=...`: full address, copy control, locally generated QR, pinned native RPC balance/block hash, outgoing nonce and EOA/contract type. Overview requests share a ten-second cache and in-flight request. All figures use integer/string arithmetic; the supplied `/brand/very.webp` identifies native VERY.
+- Six accessible tabs: Transactions, Token Transfers, Internal Transactions, Token Holdings, NFTs, Analytics. The analytics tab explains coverage and links users to the scoped overview metrics rather than inventing charts.
+- External history displays type, linked transaction/block/from/to, UTC date and age, IN/OUT/SELF, attempted value, actual indexed fee and status. Green IN and orange OUT indicators retain the palette. Every active first page checks for updates every 15 seconds; historical pages refresh less frequently. Hidden tabs pause, online/visibility resume, requests do not overlap, failures retain prior values.
+- Validated opaque upstream cursors provide Previous/Next/Back to live navigation. Search and status/direction/contract filters explicitly operate on the loaded page. Token transfers use their dedicated tab rather than masquerading as native transfers. No arbitrary page search is represented as a chain-wide search.
+- Incoming/outgoing counts, received/sent/fees, first/latest timestamps and total transaction count are labelled as complete returned indexed external history only when the upstream page explicitly terminates. Larger accounts show page samples; lifetime first/count are unavailable. Failed execution values are excluded from sent/received, while paid fees still count. SELF contributes to both directions and is one distinct transaction. Internal flows remain separate.
+- Holdings display indexed token contracts, logos or monograms, full precise balances, decimals and contract links. Native VERY is distinct from Wrapped VERY. Reliable prices are unavailable, so no market value is fabricated. Indexed ERC-721/1155 inventory is shown in NFTs with artwork only when provided by the indexer.
+- `/transaction?hash=...`: canonical RPC receipt status, confirmations, block, UTC time/age, full linked addresses, value, exact fee, effective price, gas limit/used, nonce/type, raw input, available decoded parameters, embedded indexed token events, raw event logs and revert reason where indexed. Fee = gasUsed × effectiveGasPrice; legacy gas-price fallback is used only for legacy transactions. Canonical height/hash checks reject reorganised receipts. Missing or truncated token metadata is labelled accordingly.
+- Existing `/?q=` searches and links continue working, routing account and transaction results into their richer pages while preserving block lookups.
+- Holder snapshots continue daily on the existing workflow. Last-successful shared caching now retains complete results through remote failures, with the dated bootstrap fallback only on a cold miss. Future scans capture indexer-reported start/completion heights. Old snapshots explicitly say their height was not recorded. These heights are provenance for a rolling scan, not an exact atomic snapshot block.
+- Official supply policy is rechecked using shared daily caching. A changed/unreachable policy retains manually reviewed figures with a warning and does not invent a new verified total or circulation. The verified on-chain supply field is shown separately. All unavailable figures say “Not available”.
+
+## Coverage and limitations
+
+VeryScan provides indexed external history, transfers, balances and internal traces. Public RPC tracing remains disabled; internal traces are labelled upstream indexed and their completeness is not independently asserted. Empty indexed history is not proof that no internal flow occurred. Source counters may lag and are not used as a substitute total transaction count. `eth_getTransactionCount` is labelled outgoing nonce, not all activity. Token-contract counts deduplicate positive balance contracts rather than count NFT instances.
+
+No independently verified circulating/non-circulating supply or current burn-adjusted total exists in the available source contract. The official fixed 10B policy remains reported issuance/cap, not an invented circulating number. No market prices, artificial NFT art or artificial internal transactions were added.
+
+A rolling holder scan cannot honestly provide a single exact block for all addresses. The UI gives the full UTC date/time and, for future runs, the reported index head at scan boundaries. Existing historical snapshots are not retroactively assigned fabricated block numbers. Daily GitHub scheduling can be delayed by the provider; stale indicators retain original times.
+
+No complete lifetime aggregate is calculated by scanning a large wallet during an individual request. Complete indexed lifetime analytics for high-volume accounts require a durable aggregation service, a complete source/watermark and separate infrastructure approval. Current partial scope is prominently labelled. Portfolio valuation and decoded input depend on reliable upstream metadata and remain unavailable otherwise.
+
+## Validation
+
+27 automated tests pass: incoming/outgoing/self, failed value/fee handling, duplicate hashes, empty history, precision through 18 decimals, missing decimals/fees, cursor validation, partial-history scope, filters/search, cache fan-in/expiry/failure recovery, canonical gaps/forks and orphan replacement, holder scan range coverage/checkpoint/dedup/staleness, and supply-null semantics.
+
+Live local production-server checks passed for all five indexed sections, a 10-reader simultaneous overview with one collection timestamp, opaque token-transfer pagination, invalid address/cursor HTTP 400, and exact fee recomputation for confirmed VeryChain transaction `0xacd48affd5eec5bf798c9c99275bf3b52a985995f56aefe85fb5c735e890be90` (21,000 × 1,000,000,007 = 21,000,000,147,000 wei). These tests read existing on-chain transfers; no funds or user wallets were operated.
+
+Browser checks covered desktop dark layout, light-mode switching, wallet QR rendering, mobile layout and transaction detail loading. No console errors were observed on the transaction page. Table content remains scrollable within its container. No claim is made that QR camera decoding, live blockchain reorg injection, distributed Redis outages, or a newly sent financial transaction were executed; those behaviours use fixture/unit coverage where applicable.
+
+The production build passes. GitHub CI and Vercel preview are the final release checks; the PR must be approved before merge. No additional paid infrastructure is required for the indexed scope. Existing optional Redis remains the shared limiter; absent its configuration, the existing limiter is per instance and does not claim global enforcement. All source URLs, credentials and rate controls remain server-side. Caches are short-lived/bounded, and no blockchain history or essential snapshot state is deleted.

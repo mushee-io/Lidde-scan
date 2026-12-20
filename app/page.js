@@ -113,6 +113,14 @@ export default function Page() {
       const j = await r.json();
       if (!r.ok) throw Error(j.error);
       if (id === request.current) {
+        if (j.kind === "Address") {
+          location.href = "/address?address=" + encodeURIComponent(j.address);
+          return;
+        }
+        if (j.kind === "Transaction") {
+          location.href = "/transaction?hash=" + encodeURIComponent(j.hash);
+          return;
+        }
         setDetail(j);
         setView("Details");
         history.replaceState(null, "", "/?q=" + encodeURIComponent(value));
