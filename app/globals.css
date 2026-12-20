@@ -1484,6 +1484,7 @@ footer a {
   color: var(--ink);
 }
 .native-emblem {
+  overflow: hidden;
   display: grid;
   place-items: center;
   width: 52px;
@@ -1494,6 +1495,13 @@ footer a {
   font-size: 27px;
   font-weight: 600;
   flex: none;
+}
+.native-emblem img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
 }
 .native-asset-title b {
   display: block;

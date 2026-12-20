@@ -108,7 +108,7 @@ export function NativeAssetCard() {
   return (
     <a className="native-asset-card" href="/tokens/native">
       <span className="native-emblem" aria-hidden="true">
-        V
+        <img src="/brand/very.webp" alt="" />
       </span>
       <span className="native-asset-title">
         <b>VERY</b>

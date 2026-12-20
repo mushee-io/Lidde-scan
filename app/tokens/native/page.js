@@ -52,7 +52,7 @@ export default function NativeVery() {
           </a>
           <div className="native-profile">
             <span className="native-emblem" aria-hidden="true">
-              V
+              <img src="/brand/very.webp" alt="" />
             </span>
             <div>
               <span className="eyebrow">VERYCHAIN NATIVE ASSET</span>
