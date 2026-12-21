@@ -22,8 +22,8 @@ async function read(url) {
     throw e;
   }
 }
-export function useLiveResource(url, interval = 5000) {
-  const [data, setData] = useState(null),
+export function useLiveResource(url, interval = 5000, initialData = null) {
+  const [data, setData] = useState(initialData),
     [error, setError] = useState(""),
     [refreshing, setRefreshing] = useState(false);
   const alive = useRef(false),

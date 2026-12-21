@@ -12,6 +12,10 @@ export function singleFlightCache(load, { ttl = 4000, now = Date.now } = {}) {
         at = now();
         return v;
       })
+      .catch((error) => {
+        if (value) return { ...value, stale: true, connected: false };
+        throw error;
+      })
       .finally(() => {
         pending = null;
       });
