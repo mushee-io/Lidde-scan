@@ -1845,3 +1845,6 @@ body:has(.wallet-identity),
 body:has(.wallet-address) {
   overflow-x: clip;
 }
+/* Keep long identifiers inside their layout; tables retain their own scroll area. */
+main, .container, .wallet-identity { min-width: 0; }
+.wallet-address, .wallet-identity { overflow-wrap: anywhere; }

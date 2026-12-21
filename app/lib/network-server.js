@@ -1,18 +1,10 @@
 import { unstable_cache } from "next/cache";
 import { canonicalWindow, singleFlightCache } from "./live-network.mjs";
-async function requestRpc(method, params = [], ttl = 0) {
-  const r = await fetch(process.env.VERY_RPC_URL || "https://rpc.verylabs.io", {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
-    ...(ttl ? { next: { revalidate: ttl } } : { cache: "no-store" }),
-    signal: AbortSignal.timeout(8000),
-  });
-  if (!r.ok) throw Error("RPC unavailable");
-  const j = await r.json();
-  if (j.error || j.result === undefined) throw Error("RPC request failed");
-  return j.result;
-}
+import { createRpcPool } from "./rpc-pool.mjs";
+const requestRpc = createRpcPool({ endpoints: [
+  process.env.VERY_RPC_URL || "https://rpc.verylabs.io",
+  ...(process.env.VERY_RPC_FALLBACK_URLS || "").split(",").map(s => s.trim()).filter(Boolean),
+] });
 const recent = new Map();
 function remember(b) {
   recent.set(b.hash, b);
