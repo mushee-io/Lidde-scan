@@ -668,6 +668,15 @@ td {
   color: var(--accent);
   letter-spacing: -0.5px;
 }
+.tokenicon > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: cover;
+  border-radius: inherit;
+}
 .asset-row:nth-child(3n) .tokenicon {
   background: #8c7fbd0e;
   color: #8c7fbd;
