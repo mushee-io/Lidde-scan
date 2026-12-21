@@ -2,6 +2,7 @@
 import { useHolderSummary } from "./NativeHolderTotal";
 import { useState } from "react";
 import { BrandMark, Glyph } from "./Header";
+import { localTokenLogo } from "../lib/token-logos.mjs";
 export const short = (x) =>
   typeof x === "string" && x.length > 22
     ? x.slice(0, 10) + "…" + x.slice(-6)
@@ -97,9 +98,14 @@ export function Skeleton({ rows = 3 }) {
   );
 }
 export function TokenIcon({ token }) {
+  const logo = localTokenLogo(token);
   return (
     <span className="tokenicon" aria-hidden="true">
-      {(token.symbol || token.name || "?").slice(0, 2).toUpperCase()}
+      {logo ? (
+        <img src={logo} alt="" />
+      ) : (
+        (token.symbol || token.name || "?").slice(0, 2).toUpperCase()
+      )}
     </span>
   );
 }

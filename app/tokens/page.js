@@ -2,7 +2,7 @@
 import { useState, useEffect, useRef } from "react";
 import Header, { Glyph } from "../components/Header";
 import "./tokens.css";
-import { AssetRows, Footer, Skeleton, NativeAssetCard } from "../components/UI";
+import { AssetRows, Footer, Skeleton, NativeAssetCard, TokenIcon } from "../components/UI";
 const addr = (t) =>
   t?.address_hash ||
   t?.hash ||
@@ -42,13 +42,6 @@ const share = (v, s) => {
     return "—";
   }
 };
-function TokenIcon({ token }) {
-  return (
-    <span className="tokenicon">
-      {(token.symbol || token.name || "?").slice(0, 2).toUpperCase()}
-    </span>
-  );
-}
 export default function Tokens() {
   const [q, setQ] = useState(""),
     [items, setItems] = useState(null),

@@ -1,5 +1,6 @@
 "use client";
 import { Copy, short } from "./UI";
+import { localTokenLogo } from "../lib/token-logos.mjs";
 import { addressOf, formatUnits } from "../lib/account.mjs";
 export function VeryIcon() {
   return (
@@ -123,8 +124,9 @@ export function Direction({ value }) {
   );
 }
 export function ItemLogo({ token }) {
-  const url = token?.icon_url;
-  return typeof url === "string" && url.startsWith("https://") ? (
+  const local = localTokenLogo(token);
+  const url = local || token?.icon_url;
+  return local || (typeof url === "string" && url.startsWith("https://")) ? (
     <img
       className="holding-logo"
       src={url}
