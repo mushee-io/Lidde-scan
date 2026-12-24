@@ -2,18 +2,18 @@
   "schema_version": 1,
   "chain_id": 4613,
   "asset": "VERY",
-  "total_holders": 150930,
-  "started_at": "2026-12-23T10:07:53.879Z",
-  "completed_at": "2026-12-23T10:21:12.672Z",
+  "total_holders": 150990,
+  "started_at": "2026-12-24T10:27:06.672Z",
+  "completed_at": "2026-12-24T10:40:18.639Z",
   "index_head_at_start": {
-    "number": "6699756",
-    "observed_at": "2026-12-23T10:07:54.458Z"
+    "number": "6706956",
+    "observed_at": "2026-12-24T10:27:07.378Z"
   },
   "index_head_at_completion": {
-    "number": "6699756",
-    "observed_at": "2026-12-23T10:21:12.883Z"
+    "number": "6706956",
+    "observed_at": "2026-12-24T10:40:18.821Z"
   },
-  "pages_scanned": 3051,
+  "pages_scanned": 3050,
   "ranges_scanned": 58,
   "duplicates_removed": 2,
   "complete": true,
