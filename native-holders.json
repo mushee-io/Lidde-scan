@@ -2,20 +2,20 @@
   "schema_version": 1,
   "chain_id": 4613,
   "asset": "VERY",
-  "total_holders": 151163,
-  "started_at": "2026-12-26T10:04:50.252Z",
-  "completed_at": "2026-12-26T10:17:58.702Z",
+  "total_holders": 151201,
+  "started_at": "2026-12-27T10:21:43.382Z",
+  "completed_at": "2026-12-27T10:35:14.354Z",
   "index_head_at_start": {
-    "number": "6721211",
-    "observed_at": "2026-12-26T10:04:50.792Z"
+    "number": "6728415",
+    "observed_at": "2026-12-27T10:21:43.953Z"
   },
   "index_head_at_completion": {
-    "number": "6721211",
-    "observed_at": "2026-12-26T10:17:58.850Z"
+    "number": "6729016",
+    "observed_at": "2026-12-27T10:35:14.488Z"
   },
-  "pages_scanned": 3055,
+  "pages_scanned": 3057,
   "ranges_scanned": 58,
-  "duplicates_removed": 0,
+  "duplicates_removed": 2,
   "complete": true,
   "source": "https://www.veryscan.io/api/v2/addresses",
   "definition": "Unique addresses exposed by the native coin index with a positive VERY balance, including contracts.",
